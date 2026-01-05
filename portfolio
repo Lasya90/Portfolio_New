@@ -1,0 +1,116 @@
+import { GraduationCap, Award } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { motion } from "framer-motion";
+
+const About = () => {
+  return (
+    <section className="py-24 px-6 bg-gradient-to-br from-background via-primary/5 to-accent/5" id="about">
+      <div className="container max-w-6xl">
+        <motion.div 
+          className="space-y-4 mb-16 text-center"
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+            About Me
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Currently pursuing B.Tech in AI & Data Science with a passion for building intelligent solutions
+          </p>
+        </motion.div>
+        
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            whileHover={{ scale: 1.02, y: -5 }}
+          >
+            <Card className="p-8 bg-gradient-card border-primary/20 shadow-card hover:shadow-hover transition-all duration-300">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
+                  <GraduationCap className="h-6 w-6" />
+                </div>
+                <div className="space-y-3 flex-1">
+                  <h3 className="text-2xl font-semibold text-foreground">Education</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <p className="font-semibold text-foreground">B.E. in AI & Data Science</p>
+                      <p className="text-sm text-muted-foreground">Shri Vishnu Engineering College For Women</p>
+                      <p className="text-sm text-accent font-medium">CGPA: 8.77/10.00</p>
+                      <p className="text-xs text-muted-foreground">2022 - 2026</p>
+                    </div>
+                    <div className="pt-2 border-t border-border/50">
+                      <p className="font-medium text-foreground">12th Standard</p>
+                      <p className="text-sm text-muted-foreground">Aditya Junior College</p>
+                      <p className="text-sm text-accent font-medium">92.3%</p>
+                      <p className="text-xs text-muted-foreground">2022</p>
+                    </div>
+                    <div className="pt-2 border-t border-border/50">
+                      <p className="font-medium text-foreground">10th Standard</p>
+                      <p className="text-sm text-muted-foreground">Sri Chaitanya School</p>
+                      <p className="text-sm text-accent font-medium">96.8%</p>
+                      <p className="text-xs text-muted-foreground">2020</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            whileHover={{ scale: 1.02, y: -5 }}
+          >
+            <Card className="p-8 bg-gradient-card border-highlight/20 shadow-card hover:shadow-hover transition-all duration-300">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-gradient-to-br from-highlight to-accent text-highlight-foreground">
+                  <Award className="h-6 w-6" />
+                </div>
+                <div className="space-y-3 flex-1">
+                  <h3 className="text-2xl font-semibold text-foreground">Certifications</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <p className="font-semibold text-foreground">Introduction to Data Science With Python</p>
+                      <p className="text-sm text-muted-foreground">HarvardX</p>
+                    </div>
+                    <div className="pt-2 border-t border-border/50">
+                      <p className="font-semibold text-foreground">Analytics using Tableau</p>
+                      <p className="text-sm text-muted-foreground">Infosys Springboard</p>
+                    </div>
+                  </div>
+                  
+                  <div className="pt-6">
+                    <h4 className="font-semibold text-foreground mb-3">Leadership & Activities</h4>
+                    <ul className="space-y-2 text-sm text-muted-foreground">
+                      <li className="flex items-start gap-2">
+                        <span className="text-accent mt-1">•</span>
+                        <span>Group Captain – Led student teams and coordinated activities</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-accent mt-1">•</span>
+                        <span>Event Volunteer – Enhanced management skills through school events</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-accent mt-1">•</span>
+                        <span>Cultural Fest – Managed stall operations and customer service</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
